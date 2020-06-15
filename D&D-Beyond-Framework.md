@@ -48,6 +48,8 @@ Macros are generally self-explanatory. If you want to make a Saving Throw, click
 
 When this feature is enabled, the action just selected for this macro is saved as a specific action as a new, personal token macro. This new macro will always take that exact action, never prompting for input. The values for these personal macros are read from the token, so there is never a need to refresh these personal macros as character values change. Should you intentionally or accidentally delete a personal macro, recreating it is as simple as running the original macro with the same selections.
 
+![Personal Insight Check w/ Advantage](https://github.com/mr-ice/maptool-macros/blob/master/Wiki/dndb_PrivateSkillCheck.png)
+
 ## Attack Macros
 Make Attack and Attack Config are two macros which deserve a bit more attention. When the token is synchronized with D&D Beyond, attacks that character can make are inferred and stored as part of the known state on the token. Given the endless possibilities of attack methods and modifiers, this inference is unlikely to be complete for quite some time. Therefore, not only can the player attack with the inferred attacks, they can also add and modify new attacks.
 ### Attack Config
