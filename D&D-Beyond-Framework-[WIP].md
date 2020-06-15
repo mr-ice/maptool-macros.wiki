@@ -21,14 +21,19 @@ A token must be initialized in order to sync with with an existing D&D Beyond ch
 1. While keeping the token highlighted, execute the Campaign macro "Initialize DNDBeyond Character".
 1. At the prompt, input either the full URL to the D&D Beyond character or just provide the ID. Then acknowledge the following prompt.
 ![](https://github.com/mr-ice/maptool-macros/blob/master/Wiki/dndb_CharacterIDPrompt.png)
+
 1. After a few seconds, the initialization will finish and you will see a notification in the chat (to only yourself). An initialized token will now have its property sheet fully filled out. In addition, it will have a new group of macros categorized in the "D&D Beyond" section. Initialization is complete!
 
 # Macro Features
 ## Campaign Macros
+
 ![DNDBeyond Campaign Macros](https://github.com/mr-ice/maptool-macros/blob/master/Wiki/dndb_CampaignMacros.png)
+
 ### Initialize DNDBeyond Character
 You're already familiar with this macro as it is required to initialize the token. As the D&D Beyond character progresses, this macro should be used as needed to fully refresh the token with updated information. A player may find need to run this macro once per game session, but ideally no more frequently than that.
+
 ![Populated Token](https://github.com/mr-ice/maptool-macros/blob/master/Wiki/dndb_PopulatedToken.png)
+
 Under the covers, this macro is capturing all of the character data from D&D Beyond and compiling it into a summarized version. That summarized version is stored on a private token property named 'dndb_BasicToon'. This is the known state of the D&D Beyond character.
 ### Quick Update
 Quick Update is a watered down version of Initialize DNDBeyond Character. In Quick Update, the D&D Beyond character data is fetched, but only a subset of that data is compiled. The existing known state of the character is then updated with the new state. This macro is intended to be much quicker than the Initialize macro and will not show any confirmation prompt. This macro is intended to be used more frequently by players throughout a gaming session to update more volatile attributes like hit points and conditions.
@@ -37,15 +42,21 @@ This macro is what translates the known state of the D&D Beyond character to the
 
 ## Personal Macros
 Macros are generally self-explanatory. If you want to make a Saving Throw, click the Saving Throw macro. If you want to make a Skill Check, use the Skill Check macro. Most macros provide an option to "Save as Macro".
+
 ![Save as Macro](https://github.com/mr-ice/maptool-macros/blob/master/Wiki/dndb_SaveAsMacro.png)
+
 When this feature is enabled, the action just selected for this macro is saved as a specific action as a new, personal token macro. This new macro will always take that exact action, never prompting for input. The values for these personal macros are read from the token, so there is never a need to refresh these personal macros as character values change. Should you intentionally or accidentally delete a personal macro, recreating it is as simple as running the original macro with the same selections.
 
 ## Attack Macros
 Make Attack and Attack Config are two macros which deserve a bit more attention. When the token is synchronized with D&D Beyond, attacks that character can make are inferred and stored as part of the known state on the token. Given the endless possibilities of attack methods and modifiers, this inference is unlikely to be complete for quite some time. Therefore, not only can the player attack with the inferred attacks, they can also add and modify new attacks.
 ### Attack Config
+
 ![Attack Config prompt](https://github.com/mr-ice/maptool-macros/blob/master/Wiki/dndb_AttackConfig.png)
+
 The Attack Config macro is used to create or modify attacks. When prompted, select whether you wish to modify an existing attack or create a new one. Take note of the attacks inferred by DNDBeyond: These attacks are auto-generated and will be updated upon each execution of Initialization or Reset Properties. To preserve your changes to any attack, you should change the name of that attack. The next initialization will preserve the customized version due to the rename and re-add the original back.
+
 ![Renamed to Rapier - Sneak Attack](https://github.com/mr-ice/maptool-macros/blob/master/Wiki/dndb_RenameAttack.png)
+
 Other configuration details:
 * Attack Bonus: The total bonus to make the attack.
 * Damage Bonus: The total bonus to damage.
@@ -61,5 +72,6 @@ These changes are persisted in the known state of the character, on the token. A
 ### Make Attack
 
 When you're ready to roll an attack, use the Make Attack macro. As with other macros, your selection here can be preserved in a personal macro by enabling the Save as Macro.
+
 ![Make Attack](https://github.com/mr-ice/maptool-macros/blob/master/Wiki/dndb_MakeAttack.png)
 ![Personal Make Attack](https://github.com/mr-ice/maptool-macros/blob/master/Wiki/dndb_PersonalAttackMacro.png)
