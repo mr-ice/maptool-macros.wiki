@@ -25,6 +25,8 @@ A token must be initialized in order to sync with with an existing D&D Beyond ch
 
 1. After a few seconds, the initialization will finish and you will see a notification in the chat (to only yourself). An initialized token will now have its property sheet fully filled out. In addition, it will have a new group of macros categorized in the "D&D Beyond" section. Initialization is complete!
 
+![Populated Token](https://github.com/mr-ice/maptool-macros/blob/master/Wiki/dndb_PopulatedToken.png)
+
 # Macro Features
 ## Campaign Macros
 
@@ -32,8 +34,6 @@ A token must be initialized in order to sync with with an existing D&D Beyond ch
 
 ### Initialize DNDBeyond Character
 You're already familiar with this macro as it is required to initialize the token. As the D&D Beyond character progresses, this macro should be used as needed to fully refresh the token with updated information. A player may find need to run this macro once per game session, but ideally no more frequently than that.
-
-![Populated Token](https://github.com/mr-ice/maptool-macros/blob/master/Wiki/dndb_PopulatedToken.png)
 
 Under the covers, this macro is capturing all of the character data from D&D Beyond and compiling it into a summarized version. That summarized version is stored on a private token property named 'dndb_BasicToon'. This is the known state of the D&D Beyond character.
 ### Quick Update
