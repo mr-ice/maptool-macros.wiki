@@ -17,6 +17,7 @@ While selecting the Lib:DnDBeyond token, you will see a myriad of macros in the 
 **Note:** Never allow the Campaign Macros or any of the Lib:DNDBeyond macros to become player editable. In order for them to work properly, they must execute as Trusted Macros. Allowing a player to take ownership of the token or be able to edit any of these macros will prevent the players from being able to execute these macros.
 # Token Initialization
 A token must be initialized in order to sync with with an existing D&D Beyond character.
+1. Before initializing a token, you must first allow MapTool access to "Enable External Macro Access" via Edit --> Preferences --> Application tab
 1. After creating the token via whatever means you prefer, select the token. You can confirm if a token is unitialized by examining the Properties tab of the token; it will lack most information.
 ![Blank Token](https://github.com/mr-ice/maptool-macros/blob/master/Wiki/dndb_BlankToken.png)
 1. While keeping the token highlighted, execute the Campaign macro "Initialize DNDBeyond Character".
