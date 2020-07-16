@@ -117,6 +117,7 @@ Functions:
    RollExpression[] = dnd5e_RollExpression_getExpressions (RollExpression)
    RollExpression = dnd5e_RollExpression_addExpression (RollExpression, RollExpression...)
    RollExpression = dnd5e_RollExpression_setExpressions (RollExpression, RollExpression[])
+   RollExpression = dnd5e_RollExpression_mergeChildren (RollExpression)
 ```
 RollExpressions are designed around a roll of dice monogenous in nature. However, to address the need to occasionally add other dice sizes to a single roll RollExpressions accept child expressions. For example, consider the roll string "1d20 + 1d4 + 8". That would be accomplished with child expressions in the following pattern:
 
@@ -124,4 +125,13 @@ RollExpressions are designed around a roll of dice monogenous in nature. However
 d20Roll = dnd5e_RollExpression_parseRoll ("1d20 + 8")
 d4Roll = dnd5e_RollExpression_parseRoll ("1d4")
 fullRoll = dnd5e_RollExpression_addExpression (d20Roll, d4Roll)
+```
+Child expressions are also used to augment an expression that has already been rolled with an additional result. When a child is to be added to a rolled parent, the child should first be rolled and then added. Once a rolled expression has been added, a merge is required (To be removed as a manual requirement soon). The following example makes a d20 check and then augments the roll with a d10:
+```
+d20RolledArray = dnd5e_DiceRoller_roll (dnd5e_RollExpression_parseRoll ("1d20 + 8"))
+d10RollArray = dnd5e_DiceRoller_roll (dnd5e_RollExpression_parseRoll ("1d10"))
+d20Rolled = json.get (d20RolledArray, 0)
+d10Rolled = json.get (d10RolledArray, 0)
+d20RolledWithd10Rolled = dnd5e_RollExpression_addExpression (d20Rolled, d10Rolled)
+d20RolledWithd10Rolled = dnd5e_RollExpression_mergeChildren (d20RolledWithd10Rolled)
 ```
