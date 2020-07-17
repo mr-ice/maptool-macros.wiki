@@ -135,3 +135,103 @@ d10Rolled = json.get (d10RolledArray, 0)
 d20RolledWithd10Rolled = dnd5e_RollExpression_addExpression (d20Rolled, d10Rolled)
 d20RolledWithd10Rolled = dnd5e_RollExpression_mergeChildren (d20RolledWithd10Rolled)
 ```
+# D&D 5e
+The following functions and properties are specific to the Dungeons and Dragons (5th edition) game system.
+## Expression Types
+Each expression type here includes the corresponding types. An explanation of each type will follow.
+### Ability
+```
+Types:
+   advantagable
+```
+### Attack
+```
+Types:
+   advantagable
+```
+### Bless
+```
+Types: None; Descriptor only
+```
+### Damage
+```
+Types:
+   critable
+   damageable
+```
+### Healing
+```
+Types: None; Descriptor only
+```
+### Save
+```
+Types:
+   advantagable
+```
+### Save Damage
+```
+Types:
+   saveable
+   damageable
+```
+### Save Effect
+```
+Types:
+   saveable
+```
+## Types
+Each type drives behavior by one or more Dice Rollers. This section will describe the behavior implied by each type and associated properties.
+### advantagable
+```
+Properties:
+   hasAdvantage: When true (1), indicates the roll is rolled with advantage
+   hasDisadvantage: When true (1), indicates the roll is rolled with disadvantage
+Functions:
+   [0,1] = dnd5e_RollExpression_hasAdvantage (RollExpression)
+   [0,1] = dnd5e_RollExpression_hasDisadvantage (RollExpression)
+   RollExpression = dnd5e_RollExpression_setAdvantage (RollExpression, [0,1])
+   RollExpression = dnd5e_RollExpression_setDisadvantage (RollExpression, [0,1])
+```
+Declares that the roll may have advantage or disadvantage. Rolled by dnd5e_DiceRoller_advantageRoll
+### critable
+```
+Properties:
+   onCritAdd: The number of additional dice to roll when an associated Attack scores a critical success (20). If unset, the current value of 'diceRolled' is used.
+Functions:
+   number = dnd5e_RollExpression_getOnCritAdd (RollExpression)
+   RollExpression = dnd5e_RollExpression_setOnCritAdd (RollExpression, number)
+```
+Declares that the roll may be modified by a critical success. Rolled by dnd5e_DiceRoller_critableRoll.
+### damageable
+```
+Properties:
+   damageTypes: An array of strings describing the damage types dealt by this roll
+Functions:
+   RollExpression = dnd5e_RollExpression_addDamageType (RollExpression, string...)
+   String-List = dnd5e_RollExpression_getDamageTypes (RollExpression)
+   RollExpression = dnd5e_RollExpression_setDamageTypes (RollExpression, string[] or String-List)
+```
+Associates the expression to damage types. While the data is stored as a JSON array, the output of the accessor is a comma delimited string-list.
+### saveable
+```
+Properties:
+   saveAbility: The name of the ability required for the saving throw
+   saveDC: The difficulty class of the saving throw
+   saveEffect: The description of the effect
+Functions:
+   string = dnd5e_RollExpression_getSaveAbility (RollExpression)
+   number = dnd5e_RollExpression_getSaveDC (RollExpression)
+   string = dnd5e_RollExpression_getSaveEffect (RollExpression)
+   RollExpression = dnd5e_RollExpression_setSaveAbility (RollExpression, string)
+   RollExpression = dnd5e_RollExpression_setSaveDC (RollExpression, number)
+   RollExpression = dnd5e_RollExpression_setSaveEffect (RollExpression, string)
+```
+Expressions that are saveable have some effect that requires a saving throw. This may be to reduce damage dealt or to avoid a harmful effect. The saveEffect field will have the appropriate description for what occurs on either a pass or a failure, whichever is more relevant.
+
+## Templates
+Use these functions to generate an expression corresponding to a specific type of roll in D&D.
+### dnd5e_RollExpression_Ability
+```
+   RollExpression = dnd5e_RollExpression_Ability()
+```
+Returns an expression with a roll string of "1d20" and an expression type of "Ability"
