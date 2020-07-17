@@ -149,7 +149,7 @@ Types:
 Types:
    advantagable
 ```
-### Bless
+### Blessed
 ```
 Types: None; Descriptor only
 ```
@@ -230,8 +230,38 @@ Expressions that are saveable have some effect that requires a saving throw. Thi
 
 ## Templates
 Use these functions to generate an expression corresponding to a specific type of roll in D&D.
-### dnd5e_RollExpression_Ability
+### Ability
 ```
    RollExpression = dnd5e_RollExpression_Ability()
+   RollExpression = dnd5e_RollExpression_Ability(string)
 ```
-Returns an expression with a roll string of "1d20" and an expression type of "Ability"
+Returns an expression with a roll string of "1d20" and an expression type of "Ability". Optionally, an ability name can be provided.
+### Bless
+```
+   RollExpression dnd5e_RollExpression_BuildBless()
+```
+Returns an expression typical of the Bless spell. It will have a roll string of "1d4" and an expressionType of "Blessed"
+### Damage
+```
+   RollExpression =  dnd5e_RollExpression_Damage ()
+   RollExpression =  dnd5e_RollExpression_Damage (string)
+```
+Returns an expression with an expression type of "Damage". Optionally, a name describing the damage can be provided.
+### Saving Throw
+```
+   RollExpression = dnd5e_RollExpression_Save ()
+   RollExpression = dnd5e_RollExpression_Save (string)
+```
+Returns an expression typically used for saving throw rolls. It will have a roll string of "1d20" and has the expression type "Save"
+### Save Damage
+```
+   RollExpression = dnd5e_RollExpression_SaveDamage ()
+   RollExpression = dnd5e_RollExpression_SaveDamage (string)
+```
+Returns an expression for a damage roll that has an associated saving throw, likely to mitigate some or all of the damage.
+### Save Effect
+```
+   RollExpression = dnd5e_RollExpression_SaveEffect()
+   RollExpression = dnd5e_RollExpression_SaveEffect(string)
+```
+Returns an expression that does not actually correspond to a die roll. Only save information is represented. This is intended to be used with an array of expressions where there may be a damage roll, but the saveable effect is not directly related to the damage.
