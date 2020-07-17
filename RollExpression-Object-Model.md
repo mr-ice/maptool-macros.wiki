@@ -1,5 +1,46 @@
 Using the built in roll syntax in MapTool obfuscates details for more complex rolls and lacks the ability to roll back and re-roll or augment. These basic requirements and a growing host of others lead to the implementation of the RollExpression.
 
+##### Table of Contents
+- [Basic Properties](#basic-properties)
+    + [Name](#name)
+    + [Expression Type](#expression-type)
+    + [Type](#type)
+    + [Dice Rolled](#dice-rolled)
+    + [Dice Size](#dice-size)
+    + [Bonus](#bonus)
+    + [Rolls](#rolls)
+    + [Roll String](#roll-string)
+    + [Total](#total)
+    + [Description](#description)
+    + [Output](#output)
+    + [Static Roll](#static-roll)
+    + [Expressions](#expressions)
+- [D&D 5e](#d-d-5e)
+  * [Expression Types](#expression-types)
+    + [Ability](#ability)
+    + [Attack](#attack)
+    + [Blessed](#blessed)
+    + [Damage](#damage)
+    + [Healing](#healing)
+    + [Save](#save)
+    + [Save Damage](#save-damage)
+    + [Save Effect](#save-effect)
+  * [Types](#types)
+    + [advantagable](#advantagable)
+    + [critable](#critable)
+    + [damageable](#damageable)
+    + [saveable](#saveable)
+  * [Templates](#templates)
+    + [Ability](#ability-1)
+    + [Bless](#bless)
+    + [Damage](#damage-1)
+    + [Saving Throw](#saving-throw)
+    + [Save Damage](#save-damage-1)
+    + [Save Effect](#save-effect-1)
+
+<small><i><a href='http://ecotrust-canada.github.io/markdown-toc/'>Table of contents generated with markdown-toc</a></i></small>
+
+
 # Basic Properties
 Every RollExpression ("expression") are expected to have the following properties, which are normally non-null but not required. Expressions are modeled as JSON objects. This will explain the literal JSON property and the accessor/mutator functions which should be used in lieu of direct JSON operations. 
 ### Name
