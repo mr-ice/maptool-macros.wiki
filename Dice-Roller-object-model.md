@@ -11,6 +11,11 @@ Function:
 ```
 The basic roller is the default roller and likely the only one that actually performs the roll. It will update the "roll" and "rolls" properties each time it's called.
 # D&D5e Dice Rollers
+## Advantage Roller
+```
+   RollExpression = dnd5e_DiceRoller_advantageRoll (RollExpression)
+```
+If the expression has the 'advantagable' type, the properties 'hasAdvantage' and 'hasDisadvantage' are evaluated. When exactly one of these properties are true, two rolls are performed and the appropriate value is selected. If both are true, only one roll is made and a description is included recognizing both properties were true.
 ## Critable Roller
 ```
    RollExpression = dnd5e_DiceRoller_critableRoll (RollExpresion, RollExpression [])
@@ -21,3 +26,13 @@ If the given RollExpression has a critibal type, this roller will inspect the pr
    RollExpression = dnd5e_DiceRoller_luckyRoll (RollExpression)
 ```
 If the provided RollExpression has the 'lucky' type, this roller will check if the roll is '1'. If so, it will re-roll and save the resulting roll as the new roll
+## Save Damage Roller
+```
+   RollExpression = dnd5e_DiceRoller_saveDamageRoll (RollExpression)
+```
+If the expression has the "savable" and "damageable" types, the save description will be included with the damage.
+## Save Effect Roller
+```
+   RollExpression = dnd5e_DiceRolelr_saveEffectRoll (RollExpression)
+```
+If the expression is "savable" and not "damageable" types, the save description will be shown but roll values suppressed.
