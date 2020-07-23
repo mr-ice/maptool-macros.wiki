@@ -13,6 +13,11 @@ The basic roller is the default roller and likely the only one that actually per
 # D&D5e Dice Rollers
 ## Critable Roller
 ```
-   RollExpression [] = dnd5e_DiceRoller_createMacro (RollExpresion, RollExpression [])
+   RollExpression = dnd5e_DiceRoller_critableRoll (RollExpresion, RollExpression [])
 ```
-If the given RollExpression has a critibal type, this roller will inspect 
+If the given RollExpression has a critibal type, this roller will inspect the provided array of rolled expression looking for the most recent Attack expression. If that roll value is a natural 20, the critable expression will roll additional dice. The additional dice are determined by the 'onCritAdd' property of the RollExpression.
+## Lucky Roller
+```
+   RollExpression = dnd5e_DiceRoller_luckyRoll (RollExpression)
+```
+If the provided RollExpression has the 'lucky' type, this roller will check if the roll is '1'. If so, it will re-roll and save the resulting roll as the new roll
