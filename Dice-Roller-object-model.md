@@ -2,6 +2,18 @@ DiceRoller objects roll provided RollExpression(s), applying any particular beha
 
 Important note: DiceRoller_roll is the only function that should be used to roll an expression. The rollers documented here are delegates called by DiceRoller_roll and should not be called directly.
 
+- [General Dice Roller](#general-dice-roller)
+  * [Basic Roller](#basic-roller)
+- [D&D5e Dice Rollers](#d-d5e-dice-rollers)
+  * [Advantage Roller](#advantage-roller)
+  * [Critable Roller](#critable-roller)
+  * [Lucky Roller](#lucky-roller)
+  * [Save Damage Roller](#save-damage-roller)
+  * [Save Effect Roller](#save-effect-roller)
+
+<small><i><a href='http://ecotrust-canada.github.io/markdown-toc/'>Table of contents generated with markdown-toc</a></i></small>
+
+
 # General Dice Roller
 RollExpressions may be associated with multiple behavioral types. For that behavior to be enacted, a particular DiceRoller must be implemented for that type.
 ## Basic Roller
