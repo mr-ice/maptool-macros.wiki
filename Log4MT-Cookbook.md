@@ -1,6 +1,6 @@
 Some scenarios that may not be immediately obvious.
 # I want to...
-## Want to quickly turn the meters on and off
+## Quickly turn the meters on and off
 Or to put it another way, do I have to reinstall meters every time I want to get the benefit of the meters? No, you don't! Once you've installed the meters on your proxy token, all you need to do to disable them is to recycle the server. To re-enable them: Execute "Overwrite UDFs" manually. You will likely find that this proxy token becomes a development companion to your library as you continue to develop the library, allowing you to periodically check performance and debug defects throughout the life of the library.
 ## Wrap more than one token library
 The installation interface is rather single-minded in that you can select only one token library to wrap. However, you may have two or more libraries you would like to install meters into and even have all of their meters enabled. This is totally doable and perhaps we'll extend the installation macro to be more flexible sometime in the future. You can have multiple "proxy" libraries, which can be named anything you like SO LONG AS exactly one is named 'Lib:ProfileProxy'. Profile data is stored as library properties on the token library Lib:ProfileProxy, so we need a token library with that name. However, all of the wrapper macros' UDFs are defined using the 'this' keyword:
