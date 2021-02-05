@@ -11,3 +11,16 @@ Which allows the hosting token library to be named anything, so long as it's sti
 1. Install meters on another Token Library; rinse and repeat
 1. There will be mis-defined UDFs now (for those Token Libraries you renamed). So recycle the server to reset all UDFs
 1. On each Proxy library, manually execute 'Overwrite UDFs' to properly define the proxy UDFs
+## Profile individual macros, or non-udf macros
+To "manually" profile a macro, simply use the following template in a new macro:
+```
+[h: currentLevel = l4m.getCurrentMacroLogger()]
+[h: macroName = YOUR MACRO NAME HERE!]
+[h: libraryName = YOUR TOKEN LIBRARY NAME HERE!]
+[h, macro ('monitorStart@Lib:Log4MT'): json.set ('', 'name', macroName, 'args', macro.args, 'token', libraryName)]
+[r, macro (macroName + '@' + libraryName): macro.args]
+[h: data = macro.return]
+[h, macro ('monitorStop@Lib:Log4MT'): json.set ('', 'name', macroName, 'token', libraryname, 'return', data, 'macro-logger', currentLevel)]
+[h: macro.return = data]
+```
+(Or just crack open one of the generated wrappers in lib:ProfilerProxy and use that as a template). With that code, you've created a new wrapper. You can manually invoke this wrapper to capture performance data or re-map it as a UDF, however you'd like.
