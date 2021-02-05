@@ -30,7 +30,7 @@ Once the installation process is complete, a new token library will be available
 ### Logging Configuration
 Logging is configured via the "Configure Logging" macro on Lib:Log4MT. Launching it will bring up a dialog with a free-form text field (it may need to be resized manually to better view it):
 
-(config macro)
+![](https://github.com/mr-ice/maptool-macros/blob/128d10dce6bd82a062382a31af6754d74606baba/Wiki/l4m_cfgLogging.png?raw=true)
 
 The configuration is a JSON object where the Key is the logger to configure and the value is the log level to define.
 #### Key
