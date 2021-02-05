@@ -1,3 +1,18 @@
+- [Log4MT](#log4mt)
+  * [Installation](#installation)
+      - [Installing Meters](#installing-meters)
+    + [Logging Configuration](#logging-configuration)
+      - [Key](#key)
+      - [Log Level](#log-level)
+      - [Categories](#categories)
+  * [Active and Passive usage](#active-and-passive-usage)
+      - [Active](#active)
+      - [Passive](#passive)
+  * [Profiling](#profiling)
+  * [Stack Traces](#stack-traces)
+
+<small><i><a href='http://ecotrust-canada.github.io/markdown-toc/'>Table of contents generated with markdown-toc</a></i></small>
+
 # Log4MT
 Log4MT is a drop-in logging framework designed to provide granular control of macro logging. Two approaches are available: Passive - where logging can be managed for a token library without adding any new dependencies. Active - Implementers rely on Log4MT's logging functions in lieu of the core 'log' functions. Each choice has their own pros and cons. In addition to configurable logging control, Log4MT also provides profiling capability and call stack tracking.
 
