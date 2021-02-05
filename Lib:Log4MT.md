@@ -1,7 +1,7 @@
 # Log4MT
 Log4MT is a drop-in logging framework designed to provide granular control of macro logging. Two approaches are available: Passive - where logging can be managed for a token library without adding any new dependencies. Active - Implementers rely on Log4MT's logging functions in lieu of the core 'log' functions. Each choice has their own pros and cons. In addition to configurable logging control, Log4MT also provides profiling capability and call stack tracking.
 
-### Installation
+## Installation
 Log4MT is a token library with the same requirements as any other token library. No additional action is required in order to take advantage of the 'l4m' functions. However, in order to take advantage of passing log control, profiling, and call stack tracking, Meters must be installed. Meters can only be applied to macros that are called via a User Defined Function (UDF). Any library macros that are executed using the "classic" notation "[macro (MacrName@TokenLib): ]" do not support meters.
 
 #### Installing Meters
@@ -34,7 +34,7 @@ When executing an active log event using one of the l4m commands (like l4m.debug
 }
 ```
 All three categories shown here apply. Everything would be filtered against root at WARN. The attackMacro category has a lower priority of ERROR, so that log level is ignored. Finally, tokenMacros has a higher priority of DEBUG. Therefore the effective log level for the category tokenMacros.attackMacro is DEBUG.
-### Active and Passive usage
+## Active and Passive usage
 #### Active
 Active usage is when an implementer uses the five logging functions in their macros: l4m.trace(), l4m.debug(), l4m.info(), l4m.warn(), and l4m.error(). These functions will invoke log events at the appropriate level. When the log event is generated at run time, the logger configuration will be consulted to determine if that event should be sent to the logfile. In addition to these functions to invoke log events, corresponding "ifEnabled" functions are provided that allow the implementer to scope blocks of code around what the effective logging is for the given category. All l4m functions will log at the native log level 'INFO'.
 
@@ -59,9 +59,13 @@ Passive usage of the framework is when an implementer designs their macro as is 
 * myMacro will return, possibly with return data. The wrapper macro will then revert the 'macro-logger' to its previous level and then exit, passing back whatever return data it was given
 
 **Benefits:**
-The developer writes their macro without creating any new dependencies to another library. They also leverage the native 'log.' functions in whatever manner they desire. When meters are not enabled, as would be the case when the token library is being used for its intended purpose, there is no added performance impact.
+The developer writes their macro without creating any new dependencies to another library. They also leverage the native 'log.' functions in whatever manner they desire. When meters are not enabled, as would be the case when the token library is being used for its intended purpose, there is no added performance impact. Also, this is the only way to get the generated Entry/Exit logging.
 
 **Drawback:**
 This is an even bigger performance impact and causes a definite impact. The mitigation to this is that:
 * This is intended to be used in a development situation, where performance is not critical
 * These meters can be easily and quickly disabled and reenabled as the developer requires
+## Profiling
+In addition to the enhanced logging configuration, the installed meters will also capture execution times allowing you to evaluate execution performance. Once Meters are installed and they are enabled, execute your macros as desired. Then use the "Build Profiler Report" to generate CSV performance data. There is a caveat to this data in that the values are inflated as any macros that are deeper in the call stack will include the overhead of the wrapper macros within their call stack. Therefore the timing information has to be taken with a grain of salt as they don't reflect a true native execution profile. However, they do provide a benchmark that can be used to gauge future performance improvements against.
+## Stack Traces
+Often during macro development, we encounter errors that abnormally terminate the macro execution early. It may not be clear which macro was the one that terminated. Or if it is, it may not be clear what the call stack was that got the execution there in the first place. Both question are solved when meters are installed and the macro crashes. When that happens, use the "Call Stack" macro to show the last known call stack. Keep in mind that this value must manually be cleared for any abnormal termination. Otherwise it will tend to grow in size as new exceptions occur.
