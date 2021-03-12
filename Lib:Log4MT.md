@@ -13,6 +13,7 @@
   * [Profiling](#profiling)
   * [Stack Traces](#stack-traces)
   * [L4m.Break](#l4mbreak)
+  * [Examples](#examples)
 
 <small><i><a href='http://ecotrust-canada.github.io/markdown-toc/'>Table of contents generated with markdown-toc</a></i></small>
 
@@ -114,3 +115,6 @@ Breakpoints may be inserted into your macro code using the 'l4m.break' command:
 > * message - Any message to supply
 > * 0|1 - Staying the the established MapTool pattern, a value of '0' means 'The break will happen' and '1' means it will not. Note: This means that in order for the macro to break, the condition must be 0 AND the effect .break logger must be ENABLED.
 > * parameters - The remaining parameters are strings which identify variables you wish to include in the break dialog.
+
+## Examples
+For additional, refer to the [Log4MT Cookbook](https://github.com/mr-ice/maptool-macros/wiki/Log4MT-Cookbook)
