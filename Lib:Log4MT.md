@@ -1,17 +1,21 @@
 - [Log4MT](#log4mt)
   * [Installation](#installation)
-      - [Installing Meters](#installing-meters)
+      - [Installing Wrappers](#installing-wrappers)
+      - [Configure Wrappers](#configure-wrappers)
     + [Logging Configuration](#logging-configuration)
       - [Key](#key)
       - [Log Level](#log-level)
+      - [l4m/log commands](#l4m-log-commands)
       - [Categories](#categories)
   * [Active and Passive usage](#active-and-passive-usage)
       - [Active](#active)
       - [Passive](#passive)
   * [Profiling](#profiling)
   * [Stack Traces](#stack-traces)
+  * [L4m.Break](#l4mbreak)
 
 <small><i><a href='http://ecotrust-canada.github.io/markdown-toc/'>Table of contents generated with markdown-toc</a></i></small>
+
 
 # Log4MT
 Log4MT is a drop-in logging framework designed to provide granular control of macro logging. Log events can be filtered by either leveraging the corresponding 'l4m' functions or from the "passive" approach, allowing macros to continue using 'log' functions without creating any new dependencies. In addition to configurable logging control, Log4MT also provides profiling capability and call stack tracking.
@@ -49,10 +53,10 @@ The logger key is in the format of 'logger.[identifier].[suffix]'.
 > * break - As with entryexit, break requires only ENABLED or DISABLED. The break loggers correspond to the 'l4m.break' command. In order for the l4m.break command to interrupt the macro flow, the passed category must be enabled via this logger configuration. Wrappers are NOT required for this function.
 
 #### Log Level
-Five values are supported (case doesn't matter): ERROR, WARN, INFO, DEBUG, TRACE. For "logger" keys, the it defines the level of log events that will be displayed in the log file. Priority starts at ERROR and increases all the way to TRACE. Log events that are generated at the same or higher priority will be sent to the log file. For instance, if a log even is generated with "l4n.info", it will only be sent to the log if the associated category is configured with INFO, DEBUG, or TRACE. "entryexit" define the threshold for which entryExit logging messages. All entryExit logging will be generated at INFO, so setting an entryExit logger to WARN will suppress that logging for the given category while setting an entryExit logger to INFO or higher will allow that same logging.
+Five values are supported (case doesn't matter): ERROR, WARN, INFO, DEBUG, TRACE. For "logger" keys, the it defines the level of log events that will be displayed in the log file. Priority starts at ERROR and increases all the way to TRACE. Log events that are generated at the same or higher priority will be sent to the log file. For instance, if a log even is generated with "log.info", it will only be sent to the log if the associated category is configured with INFO, DEBUG, or TRACE.
 
 #### l4m/log commands
-Lib:Log4MT overwrites 'log.x' functions as user defined functions that map to their corresponding 'l4m.x' function. Therefore, when Lib:Log4MT is installed, all 'log' commands are actually calling 'l4m' commands. Therefore, the syntax for 'l4m' commands may also apply to 'log' commands. 'log' will be used for the remainder of this documentation, keeping in mind 'log' and 'l4m' are interchangable.
+Lib:Log4MT overwrites 'log.x' functions as user defined functions that map to their corresponding 'l4m.x' function. Therefore, when Lib:Log4MT is installed, all 'log' commands are actually calling 'l4m' commands. Therefore, the syntax for 'l4m' commands may also apply to 'log' commands. 'log' will be used for the remainder of this documentation, keeping in mind 'log' and 'l4m' are interchangeable.
 
 All 'log.x' functions have two method signatures:
 > * log.x (category, message) - This format has its pros and cons. In this format, the category is explicitly passed apart from the message. However, this signature is specific to Lib:Log4MT and forces Lib:Log4MT to be a dependent library to your macro.
@@ -64,19 +68,20 @@ When executing an active log event using one of the 'log' commands, an identifie
 
 ## Active and Passive usage
 #### Active
-Active usage is when an implementer uses the five logging functions in their macros: l4m.trace(), l4m.debug(), l4m.info(), l4m.warn(), and l4m.error(). These functions will invoke log events at the appropriate level. When the log event is generated at run time, the logger configuration will be consulted to determine if that event should be sent to the logfile. In addition to these functions to invoke log events, corresponding "ifEnabled" functions are provided that allow the implementer to scope blocks of code around what the effective logging is for the given category. All l4m functions will log at the native log level 'INFO'.
+Active usage is when an implementer uses the five logging functions in their macros and explicitly defines the categories for those log events. These functions will invoke log events at the appropriate level for the configured category. When the log event is generated at run time, the logger configuration will be consulted to determine if that event should be sent to the logfile. In addition to these functions to invoke log events, corresponding "ifEnabled" functions are provided that allow the implementer to scope blocks of code around what the effective logging is for the given category.
 
 **Usage:** 
-```l4m.debug([Category,] LogEvent)```
-If a Category is not passed, the root category will apply. 
+```log.debug([Category,] LogEvent)```
+If a Category is not passed, the root category will apply.
 ```l4m.ifDebugIsEnabled (Category)```
 Will return true (1) or false (0) if the passed category has the expected log level enabled.
 
 **Benefits:**
-Your macro is able to take advantage of a highly configurable logging framework, natively. There is no need to leverage meters to wrap the macros making its usage intuitive and unencumbered.
+Your macro is able to take advantage of a highly configurable logging framework, natively. There is no need to leverage wrappers to wrap the macros making its usage intuitive and unencumbered.
 
 **Drawback:**
-The performance difference between ```log.debug()``` and ```l4m.debug()``` is tenfold. On average, the native 'log.' functions execute within 10-20 milliseconds whereas the corresponding 'l4m.' functions average 100-200 milliseconds, per call. This can add up and potentially impact the overall performance of the macro. Further, these functions create a dependency to lib:Log4MT library. Any consumer of your libraries would also need to ensure Log4MT is also available.
+As of MT 1.6*, the performance difference between the native ```log.debug()``` and L4M's ```log.debug()``` is tenfold. On average, the native 'log.' functions execute within 10-20 milliseconds whereas the corresponding 'l4m' functions average 100-200 milliseconds, per call. This can add up and potentially impact the overall performance of the macro. Further, as noted previously, using the two parameter call signature of these methods creates a dependency to lib:Log4MT library. Any consumer of your libraries would also need to ensure Log4MT is also available.
+
 #### Passive
 Passive usage of the framework is when an implementer designs their macro as if Log4MT didn't exist; All log events are invoked using the native, single parameter 'log.' commands. During development, the implementer can install wrappers (Using the 'Install Wrappers' macro) which creates a proxy token library. This proxy library houses UDF macros that overwrite and wrap your token library's UDFs. Once the meters are installed, the wrappers will adjust the current level of 'macro-logger' to correspond to the effective logger configuration using the UDF and the token library as a compound category. A typical flow of one of these "wrapped" macros is:
 * Some macro calls your user defined function called 'myMacro', which is on the token library lib:myToken
@@ -90,14 +95,18 @@ Passive usage of the framework is when an implementer designs their macro as if 
 The developer writes their macro without creating any new dependencies to another library or having any concern for generating messages with categories. When wrappers are not enabled, as would be the case when the token library is being used for its intended purpose, there is no added performance impact. Also, this is the only way to get the generated Entry/Exit logging.
 
 **Drawback:**
-Wrappers impart a performance impact, albeit not as considerable with MapTool 1.8.3. The mitigation to this is that:
+Wrappers impart a performance* impact as all previous UDFs now impose invocation of additional wrapping and tooling macros. The mitigation to this is that:
 * This is intended to be used in a development situation, where performance is not critical
 * These wrappers can be easily and quickly disabled and reenabled as the developer requires
 ## Profiling
 In addition to the enhanced logging configuration, the installed meters will also capture execution times allowing you to evaluate execution performance. Once Meters are installed and they are enabled, execute your macros as desired. Then use the "Build Profiler Report" to generate CSV performance data. There is a caveat to this data in that the values are inflated as any macros that are deeper in the call stack will include the overhead of the wrapper macros within their call stack. Therefore the timing information has to be taken with a grain of salt as they don't reflect a true native execution profile. However, they do provide a benchmark that can be used to gauge future performance improvements against.
 ## Stack Traces
 Often during macro development, we encounter errors that abnormally terminate the macro execution early. It may not be clear which macro was the one that terminated. Or if it is, it may not be clear what the call stack was that got the execution there in the first place. Both question are solved when meters are installed and the macro crashes. When that happens, use the "Call Stack" macro to show the last known call stack. Keep in mind that this value must manually be cleared for any abnormal termination. Otherwise it will tend to grow in size as new exceptions occur.
+
+<sub>* 1.8.3 has brought vast performance improvements to macros which may mitigate performance drawback </sub>
 ## L4m.Break
+![l4m.break Screen](https://github.com/mr-ice/maptool-macros/blob/master/Wiki/l4m_break.png)
+
 Breakpoints may be inserted into your macro code using the 'l4m.break' command:
 ```l4m.break (category, message, 0|1, 0..n parameters)```
 > * category - A category chain, very much like what is specified with the 'log.x' commands. The effective ".break" logger for this chain must result in the value 'ENABLED'. If not, the break point will not active.
