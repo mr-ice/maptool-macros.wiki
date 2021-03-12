@@ -98,12 +98,13 @@ The developer writes their macro without creating any new dependencies to anothe
 Wrappers impart a performance* impact as all previous UDFs now impose invocation of additional wrapping and tooling macros. The mitigation to this is that:
 * This is intended to be used in a development situation, where performance is not critical
 * These wrappers can be easily and quickly disabled and reenabled as the developer requires
+
+<sub>* 1.8.3 has brought vast performance improvements to macros which may mitigate performance drawback </sub>
 ## Profiling
 In addition to the enhanced logging configuration, the installed meters will also capture execution times allowing you to evaluate execution performance. Once Meters are installed and they are enabled, execute your macros as desired. Then use the "Build Profiler Report" to generate CSV performance data. There is a caveat to this data in that the values are inflated as any macros that are deeper in the call stack will include the overhead of the wrapper macros within their call stack. Therefore the timing information has to be taken with a grain of salt as they don't reflect a true native execution profile. However, they do provide a benchmark that can be used to gauge future performance improvements against.
 ## Stack Traces
 Often during macro development, we encounter errors that abnormally terminate the macro execution early. It may not be clear which macro was the one that terminated. Or if it is, it may not be clear what the call stack was that got the execution there in the first place. Both question are solved when meters are installed and the macro crashes. When that happens, use the "Call Stack" macro to show the last known call stack. Keep in mind that this value must manually be cleared for any abnormal termination. Otherwise it will tend to grow in size as new exceptions occur.
 
-<sub>* 1.8.3 has brought vast performance improvements to macros which may mitigate performance drawback </sub>
 ## L4m.Break
 ![l4m.break Screen](https://github.com/mr-ice/maptool-macros/blob/master/Wiki/l4m_break.png)
 
