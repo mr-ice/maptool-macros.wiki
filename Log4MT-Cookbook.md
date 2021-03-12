@@ -56,7 +56,7 @@ My token library happens to be "Lib:Open5e" and my macro name is "o5e_Parser_par
 ```
 Notice that casing is irrelevant. Now when I execute my macro, the log details are more refined:
 
-![https://github.com/mr-ice/maptool-macros/blob/master/Wiki/l4m_cookBook_newHotness1.png](New Hotness)
+![New Hotness](https://github.com/mr-ice/maptool-macros/blob/master/Wiki/l4m_cookBook_newHotness1.png)
 
 The log events shown are only the ```log.debug``` events that were included in o5e_Parser_parseAttackString. I am now able to filter logging to include only this macro without having to make any code changes to my macro or create any dependencies. I can delete Lib:Log4MT from the campaign and my macro will continue to work just as it did before.
 
@@ -71,7 +71,7 @@ Now let's suppose you'd rather see what this macro is getting as input and retur
 ```
 I've now enabled the EntryExit logger for the same macro. To reduce unwanted log events, I've also reduced log events for the macro to WARN. The next execution of the macro logs the following:
 
-[Entry / Exit Hotness](https://github.com/mr-ice/maptool-macros/blob/master/Wiki/l4m_cookBook_newHotness2.png)
+![Entry / Exit Hotness](https://github.com/mr-ice/maptool-macros/blob/master/Wiki/l4m_cookBook_newHotness2.png)
 
 That was the "passive" method of using Lib:Log4MT. "Active" methods are when the log statements explicitly declare a category. Staying with our previous macro source, let's alter it to use an active approach:
 
