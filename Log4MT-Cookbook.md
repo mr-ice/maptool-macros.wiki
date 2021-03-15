@@ -123,3 +123,15 @@ You may actually notice there's much less than there was when I was passively us
 [h: log.debug (getMacroName() + " ## attackObj: " + attackObj)]
 ```
 In doing so, I'm now using a log expression that is compatible with any campaign, regardless of whether or not it includes Lib:Log4MT. And for those that do include the library, they can easily filter logging events for this macro.
+## Want to know why I'm getting extra DEBUG events with passive logging
+In order to accomplish passive logging, we constantly change the logger.ROOT.level logger. In doing so, we are unable to accurately determine what the effective log level is for any sub-functions that are not explicitly covered under any other category except ROOT. Therefore a good practice is to set the Library Token to WARN which would then make WARN the effective log level for all functions for that library.
+## Want to know why there's weird lines in the LineParser logger
+When you enable the LineParser passive logger, you're bound to come across log events like these:
+```
+21:12:12.038 DEBUG net.rptools.maptool.client.MapToolLineParser -       currentLineParserLevel = l4m.getCurrentLoggerLevel ('net.rptools.maptool.client.MapToolLineParser'))
+21:12:12.038 DEBUG net.rptools.maptool.client.MapToolLineParser -        logger = arg(0)
+21:12:12.039 DEBUG net.rptools.maptool.client.MapToolLineParser -        currentLevel = json.get (json.path.read (log.getLoggers(), "[*].[?(@.name == '" + logger  + "')]['level']"), 0)
+21:12:12.039 DEBUG net.rptools.maptool.client.MapToolLineParser -        macro.return = currentLevel
+21:12:12.039 DEBUG net.rptools.maptool.client.MapToolLineParser -       log.setLevel ('net.rptools.maptool.client.MapToolLineParser', 'WARN')
+```
+This is just the passive logging sausage being made, and it's the least amount of noise that could've been filtered. Specifically, when a function that enabled the LineParser logger calls another (wrapped) function, the wrapper gets caught in the LineParser logger for a few lines. As you might surmise, the lines captured are those disabling the LineParser as soon as possible.
