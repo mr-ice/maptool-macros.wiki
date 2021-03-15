@@ -3,7 +3,7 @@ Some scenarios that may not be immediately obvious.
 
   * [Quickly turn the meters on and off](#quickly-turn-the-meters-on-and-off)
   * [Profile individual macros, or non-udf macros](#profile-individual-macros-or-non-udf-macros)
-  * [Give me an example of what the "Passive" usage is all about](#give-me-an-example-of-what-the-passive--usage-is-all-about)
+  * [Give me an example of what the "Passive" usage is all about](#give-me-an-example-of-what-the-passive-usage-is-all-about)
   * [Know why I'm getting extra DEBUG events with passive logging](#know-why-im-getting-extra-debug-events-with-passive-logging)
   * [Know why there's weird lines in the LineParser logger](#know-why-theres-weird-lines-in-the-lineparser-logger)
 
