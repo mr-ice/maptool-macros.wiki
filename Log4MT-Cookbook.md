@@ -1,5 +1,15 @@
 Some scenarios that may not be immediately obvious.
 # I want to...
+
+  * [Quickly turn the meters on and off](#quickly-turn-the-meters-on-and-off)
+  * [Profile individual macros, or non-udf macros](#profile-individual-macros--or-non-udf-macros)
+  * [Give me an example of what the "Passive" usage is all about](#give-me-an-example-of-what-the--passive--usage-is-all-about)
+  * [Know why I'm getting extra DEBUG events with passive logging](#know-why-i-m-getting-extra-debug-events-with-passive-logging)
+  * [Know why there's weird lines in the LineParser logger](#know-why-there-s-weird-lines-in-the-lineparser-logger)
+
+<small><i><a href='http://ecotrust-canada.github.io/markdown-toc/'>Table of contents generated with markdown-toc</a></i></small>
+
+
 ## Quickly turn the meters on and off
 Or to put it another way, do I have to reinstall meters every time I want to get the benefit of the wrappers? **No, you don't!** Once you've installed the wrappers on your proxy token, all you need to do to disable them is to recycle the server. To re-enable them: Execute "Overwrite UDFs" manually. You will likely find that this proxy token becomes a development companion to your library as you continue to develop your library, allowing you to periodically check performance and debug defects throughout the life of the library.
 
@@ -123,9 +133,9 @@ You may actually notice there's much less than there was when I was passively us
 [h: log.debug (getMacroName() + " ## attackObj: " + attackObj)]
 ```
 In doing so, I'm now using a log expression that is compatible with any campaign, regardless of whether or not it includes Lib:Log4MT. And for those that do include the library, they can easily filter logging events for this macro.
-## Want to know why I'm getting extra DEBUG events with passive logging
+## Know why I'm getting extra DEBUG events with passive logging
 In order to accomplish passive logging, we constantly change the logger.ROOT.level logger. In doing so, we are unable to accurately determine what the effective log level is for any sub-functions that are not explicitly covered under any other category except ROOT. Therefore a good practice is to set the Library Token to WARN which would then make WARN the effective log level for all functions for that library.
-## Want to know why there's weird lines in the LineParser logger
+## Know why there's weird lines in the LineParser logger
 When you enable the LineParser passive logger, you're bound to come across log events like these:
 ```
 21:12:12.038 DEBUG net.rptools.maptool.client.MapToolLineParser -       currentLineParserLevel = l4m.getCurrentLoggerLevel ('net.rptools.maptool.client.MapToolLineParser'))
