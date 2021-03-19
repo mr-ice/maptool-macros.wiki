@@ -15,3 +15,13 @@ The framework consists of the following MapTool entities:
 3. Import the campaign macros into the Campaign macro panel
 4. Import the GM macros into the GM macro panel
 5. Refresh the campaign by start or stopping the server, or reloading the campaign.
+
+# Features
+## Initiative
+By default, Initiative is a Dexterity based check. There are two properties involved in the calculation of the a Token's initiative bonus: ability.initiative, bonus.initiative, and  proficiency.initiative.
+### ability.initiative
+By default, this property is "Dexterity". However, in the event another ability should be used to determine initiative for this token, this property should be set to one of the six abilities: Strength, Dexterity, Constitution, Intelligence, Wisdom, or Charisma. Note: This value can be overriden by the GM via a Campaign Preference.
+### bonus.initiative
+This is for any bonus granted to Initiative checks which are not based on ability or proficiency. This could be bonuses from race, class, equipment, or any other source. It does not include any ability bonus or proficiency.
+### proficiency.initiative
+This is expected to be one of the four "Proficiency Values": 0 (Not Proficient), 0.5 (Half-Proficient), 1 (Proficient), or 2 (Expert). While proficiency to Initiative is a rare ability, when granted, set this value to one of the four numeric values.
