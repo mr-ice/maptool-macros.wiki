@@ -18,7 +18,7 @@ The framework consists of the following MapTool entities:
 
 # Features
 ## Initiative
-By default, Initiative is a Dexterity based check. There are two properties involved in the calculation of the a Token's initiative bonus: ability.initiative, bonus.initiative, and  proficiency.initiative.
+By default, Initiative is a Dexterity based check. There are three properties involved in the calculation of the a Token's initiative bonus: ability.initiative, bonus.initiative, and  proficiency.initiative.
 ### ability.initiative
 By default, this property is "Dexterity". However, in the event another ability should be used to determine initiative for this token, this property should be set to one of the six abilities: Strength, Dexterity, Constitution, Intelligence, Wisdom, or Charisma. Note: This value can be overriden by the GM via a Campaign Preference.
 ### bonus.initiative
