@@ -44,9 +44,9 @@ Logging is configured via the "Configure Logging" macro on Lib:Log4MT. Launching
 The configuration is a JSON object where the Key is the logger to configure and the value is the log level to define.
 #### Key
 The logger key is in the format of 'logger.[identifier].[suffix]'.
-* Identifier - This is a value corresponding to a Category, Package, or Macro Name. Each configuration corresponds to on identifier. 
+* Identifier - This is a value corresponding to a Category, Package, or Macro Name. Each configuration corresponds to one identifier. 
 > * Category - This is a user defined value. It can be anything keeping in mind "root" is a reserved value. Levels configured for root are globally applied to all log events which either specify an undefined category, or no category.
-> * Package -  For complex token libraries with several dozen macros, one may find they rely on a naming scheme that collects macros together, as a package. Macro names are split based on a delimiter character (. and _) to derive these package names. For example, consider the macro "dnd5e_DiceRoller_roll". Two packages are detected in this format: 'dnd5e' & 'DiceRoller'. Either of these packages may have log configurations defined for them.
+> * Package -  For complex token libraries with several dozen macros, one may find they rely on a naming scheme that collects macros together, as a package. Macro names are split based on a delimiter character (- and _) to derive these package names. For example, consider the macro "dnd5e_DiceRoller_roll". Two packages are detected in this format: 'dnd5e' & 'DiceRoller'. Either of these packages may have log configurations defined for them.
 > * Macro Name - And of course, the macro name itself is an identifier
 * Suffix - suffixes designate what logger is being defined. For any category, there are three loggers:
 > * level - This is used to define standard macro logging. The value specified allows logging at that level and above to filter through to the log from their corresponding log/l4m commands. Eg. the logger 'logger.dnd5e_DiceRoller_roll.level:DEBUG' will allow log events from log.debug & l4m.debug and up while filter out log.trace. Wrappers are NOT required for this function.
